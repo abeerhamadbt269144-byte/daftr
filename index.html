@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>دفتر</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="favicon.ico"/>
+  <link rel="apple-touch-icon" href="icons/icon-512.png"/>
+  <meta name="theme-color" content="#020712"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SPLASH
+══════════════════════════════════════ -->
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-rings">
+      <div class="s-ring s-ring1"></div>
+      <div class="s-ring s-ring2"></div>
+      <div class="s-ring s-ring3"></div>
+      <div class="s-core"></div>
+    </div>
+    <p class="splash-title">دفتر</p>
+    <p class="splash-author">م/عبدالرحمن طارق الزوبعي</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOME
+══════════════════════════════════════ -->
+<div id="screen-home" class="screen">
+  <div class="top-bar">
+    <h1 class="app-title">دفتر</h1>
+    <div class="top-actions">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="ابحث عن عميل…" class="search-input"/>
+      </div>
+      <button class="btn-add" id="btn-open-add">
+        <span class="add-plus">+</span><span>إضافة عميل</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="clients-list" id="clients-list">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-orb"></div>
+      <p class="empty-title">لا يوجد عملاء بعد</p>
+      <p class="empty-sub">اضغط على "إضافة عميل" للبدء</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADD CLIENT SHEET
+══════════════════════════════════════ -->
+<div id="screen-add" class="screen overlay-screen">
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="sheet" id="add-sheet">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" id="btn-close-add">✕</button>
+    <div class="sheet-head">
+      <div class="sheet-avatar">👤</div>
+      <h2 class="sheet-title">إضافة عميل جديد</h2>
+    </div>
+    <label class="field-label">اسم العميل</label>
+    <input type="text" id="new-client-name" placeholder="أدخل الاسم…" class="field-input"/>
+    <label class="field-label">رقم الهاتف <span class="opt">(اختياري)</span></label>
+    <input type="tel" id="new-client-phone" placeholder="05xxxxxxxx" class="field-input" dir="ltr"/>
+    <label class="field-label">ملاحظة <span class="opt">(اختياري)</span></label>
+    <input type="text" id="new-client-note" placeholder="أي ملاحظة…" class="field-input"/>
+    <button class="btn-primary" id="btn-confirm-add">إضافة العميل</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROFILE
+══════════════════════════════════════ -->
+<div id="screen-profile" class="screen">
+  <div class="profile-wrap">
+
+    <!-- header -->
+    <div class="prof-header">
+      <button class="back-btn" id="btn-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        رجوع
+      </button>
+    </div>
+
+    <!-- hero -->
+    <div class="prof-hero">
+      <div class="prof-avatar-ring">
+        <div class="par-ring par1"></div>
+        <div class="par-ring par2"></div>
+        <div class="par-avatar" id="profile-avatar"></div>
+      </div>
+      <h2 class="prof-name" id="profile-name"></h2>
+      <p class="prof-phone" id="profile-phone"></p>
+      <p class="prof-note"  id="profile-note"></p>
+    </div>
+
+    <!-- debt display -->
+    <div class="debt-card">
+      <p class="dc-label">الدين المستحق</p>
+      <div class="dc-amount-row">
+        <span class="dc-amount" id="debt-amount">0</span>
+        <span class="dc-currency">د.ع</span>
+      </div>
+      <p class="dc-status" id="debt-status"></p>
+
+      <!-- controls -->
+      <div class="controls-grid">
+        <!-- ADD row -->
+        <p class="ctrl-row-label add-label">➕ إضافة</p>
+        <div class="ctrl-row" id="add-row">
+          <button class="cb add" data-a="add" data-v="0.5">½+</button>
+          <button class="cb add" data-a="add" data-v="1">+1</button>
+          <button class="cb add" data-a="add" data-v="5">+5</button>
+          <button class="cb add" data-a="add" data-v="10">+10</button>
+          <button class="cb add" data-a="add" data-v="25">+25</button>
+        </div>
+        <!-- SUB row -->
+        <p class="ctrl-row-label sub-label">➖ خصم</p>
+        <div class="ctrl-row" id="sub-row">
+          <button class="cb sub" data-a="sub" data-v="0.5">½-</button>
+          <button class="cb sub" data-a="sub" data-v="1">-1</button>
+          <button class="cb sub" data-a="sub" data-v="5">-5</button>
+          <button class="cb sub" data-a="sub" data-v="10">-10</button>
+          <button class="cb sub" data-a="sub" data-v="25">-25</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- spacer so content clears sticky save btn -->
+    <div style="height:80px"></div>
+  </div>
+
+  <!-- STICKY SAVE BTN -->
+  <div class="save-bar">
+    <button class="btn-save" id="btn-save-debt">حفظ</button>
+  </div>
+</div>
+
+<!-- Context Menu -->
+<div id="ctx-menu" class="ctx-menu hidden">
+  <button id="ctx-delete" class="ctx-item ctx-del">🗑️ حذف العميل</button>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- Delete Confirm -->
+<div id="del-modal" class="del-overlay hidden">
+  <div class="del-card">
+    <div class="del-ico">⚠️</div>
+    <h3>تأكيد الحذف</h3>
+    <p id="del-msg"></p>
+    <div class="del-btns">
+      <button id="btn-cancel-del" class="btn-cancel">إلغاء</button>
+      <button id="btn-confirm-del" class="btn-danger">حذف</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
